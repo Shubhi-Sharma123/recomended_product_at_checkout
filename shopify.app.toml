@@ -1,0 +1,38 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "a30708fc807c0b5fbae20309bb052fcd"
+name = "recomm-product-app"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products, read_products, write_delivery_customizations, read_delivery_customizations, write_delivery_option_generators, read_delivery_option_generators, write_payment_customizations, read_payment_customizations, write_payment_terms, read_payment_terms"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
+
+[[extensions]]
+type = "ui_extension"
+name = "show-recommended-products"
+handle = "show-recommended-products"
+
+
+[[extensions]]
+type = "payment_customization" 
+name = "payment-restrictions"
+handle = "payment-restrictions"
